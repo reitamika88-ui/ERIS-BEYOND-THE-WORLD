@@ -1,0 +1,10 @@
+{
+  "appId": "com.rei.eris",
+  "appName": "ERIS",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0a0a0f"
+  }
+}
