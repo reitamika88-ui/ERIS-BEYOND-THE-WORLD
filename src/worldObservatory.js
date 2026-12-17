@@ -13,7 +13,7 @@ const SOURCES = {
   satellites: 'CelesTrak · orbital element sets via ERIS proxy',
 };
 
-const el = (tag, attrs = {}, text = '') => {
+const el = (tag, attrs = {}, text = '', ...children) => {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(attrs)) {
     if (key === 'class') node.className = value;
@@ -24,7 +24,7 @@ const el = (tag, attrs = {}, text = '') => {
   }
   if (text instanceof Node) node.append(text);
   else if (text) node.textContent = text;
-  for (const child of arguments.length > 3 ? Array.prototype.slice.call(arguments, 3) : [])
+  for (const child of children)
     if (child instanceof Node) node.append(child);
   return node;
 };
