@@ -14,7 +14,9 @@ const el = (tag, attrs = {}, text = '', ...children) => {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(attrs)) {
     if (key === 'class') node.className = value;
-    else if (['type', 'aria-label', 'role', 'href', 'target', 'rel'].includes(key))
+    else if (
+      ['type', 'aria-label', 'role', 'href', 'target', 'rel'].includes(key)
+    )
       node.setAttribute(key, value);
     else if (key.startsWith('on') && typeof value === 'function')
       node.addEventListener(key.slice(2).toLowerCase(), value);
@@ -34,11 +36,7 @@ function card(title, source, body, status = 'UPDATED') {
     el('strong', {}, title),
     el('span', { class: 'eris-wo-status' }, status),
   );
-  article.append(
-    head,
-    el('p', { class: 'eris-wo-source' }, source),
-    body,
-  );
+  article.append(head, el('p', { class: 'eris-wo-source' }, source), body);
   return article;
 }
 
