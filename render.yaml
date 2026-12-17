@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: eris-beyond-the-world
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: GEV_ALLOWED_HOSTS
+        value: eris-beyond-the-world.onrender.com
