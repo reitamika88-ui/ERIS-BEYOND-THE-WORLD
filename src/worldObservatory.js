@@ -22,7 +22,10 @@ const el = (tag, attrs = {}, text = '') => {
     else if (key.startsWith('on') && typeof value === 'function')
       node.addEventListener(key.slice(2).toLowerCase(), value);
   }
-  if (text) node.textContent = text;
+  if (text instanceof Node) node.append(text);
+  else if (text) node.textContent = text;
+  for (const child of arguments.length > 3 ? Array.prototype.slice.call(arguments, 3) : [])
+    if (child instanceof Node) node.append(child);
   return node;
 };
 
