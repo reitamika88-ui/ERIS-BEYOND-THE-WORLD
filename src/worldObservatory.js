@@ -57,6 +57,7 @@ async function json(url) {
   return response.json();
 }
 
+// prettier-ignore
 export function mountWorldObservatory() {
   if (document.getElementById('eris-world-observatory-launcher')) return;
 
