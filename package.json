@@ -1,18 +1,18 @@
 {
-  "name": "gods-eye-view",
+  "name": "eris-beyond-the-world",
   "private": true,
   "version": "0.4.0",
-  "description": "A real-time intelligence console for planet Earth \u2014 photorealistic 3D globe, live aircraft/ships/satellites/earthquakes/CCTV, and hands-free voice control. Runs in a browser.",
+  "description": "ERIS — BEYOND THE WORLD. A real-time spatial intelligence console with a photorealistic 3D globe and live geospatial data.",
   "type": "module",
   "license": "MIT",
-  "author": "Bilawal Sidhu",
+  "author": "REI",
   "homepage": "https://godseyeview.ai",
   "repository": {
     "type": "git",
-    "url": "https://github.com/bilawalsidhu/gods-eye-view.git"
+    "url": "https://github.com/reitamika88-ui/ERIS-BEYOND-THE-WORLD.git"
   },
   "bugs": {
-    "url": "https://github.com/bilawalsidhu/gods-eye-view/issues"
+    "url": "https://github.com/reitamika88-ui/ERIS-BEYOND-THE-WORLD/issues"
   },
   "engines": {
     "node": ">=24.14.0 <25 || >=26 <27"
