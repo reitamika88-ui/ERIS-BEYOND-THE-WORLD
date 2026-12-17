@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - eris/android-apk
+      - eris/icon-only
 
 permissions:
   contents: read
@@ -52,6 +53,34 @@ jobs:
 
       - name: Sync web assets into Android
         run: npx cap sync android
+
+      - name: Apply ERIS launcher icon
+        run: |
+          node --input-type=module <<'NODE'
+          import sharp from 'sharp';
+          import { mkdir } from 'node:fs/promises';
+          import { join } from 'node:path';
+
+          const source = 'public/a_high_contrast_futuristic_cyberpunk_emblem_logo.png';
+          const res = 'android/app/src/main/res';
+          const legacy = { mdpi: 48, hdpi: 72, xhdpi: 96, xxhdpi: 144, xxxhdpi: 192 };
+          const adaptive = { mdpi: 108, hdpi: 162, xhdpi: 216, xxhdpi: 324, xxxhdpi: 432 };
+
+          for (const [density, size] of Object.entries(legacy)) {
+            const dir = join(res, `mipmap-${density}`);
+            await mkdir(dir, { recursive: true });
+            const image = sharp(source).resize(size, size, { fit: 'contain', background: '#0a0a0f' });
+            await image.clone().png().toFile(join(dir, 'ic_launcher.png'));
+            await image.clone().png().toFile(join(dir, 'ic_launcher_round.png'));
+          }
+
+          for (const [density, size] of Object.entries(adaptive)) {
+            const dir = join(res, `mipmap-${density}`);
+            await mkdir(dir, { recursive: true });
+            await sharp(source).resize(size, size, { fit: 'contain', background: '#0a0a0f' })
+              .png().toFile(join(dir, 'ic_launcher_foreground.png'));
+          }
+          NODE
 
       - name: Build debug APK
         working-directory: android
