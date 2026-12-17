@@ -110,3 +110,33 @@ Register the developer account and create a key under the ERIS owner's account. 
 - ADS-B aircraft coverage depends on receiver density and radio visibility; aircraft can be absent.
 - Satellite imagery and astronomy services provide observations, catalogues, or calculated ephemerides, not real-time video of every satellite, star, or planet.
 - A provider key is authentication, not a license. Written permission may still be required.
+
+
+## 2026-12-17 quota optimization addendum
+
+The following figures were checked against provider pages on 2026-12-17. Quotas can change and are not guarantees of uninterrupted service.
+
+### Prioritize these free allowances
+
+1. **TomTom Traffic** — official pricing currently lists 200,000 free monthly traffic flow/incident vector tile requests, 2,500 monthly Traffic Incidents API requests, and separate free traffic segment-data allowance shown on the pricing page. Create a developer key and enforce a monthly hard stop in ERIS. Source: https://docs.tomtom.com/pricing
+2. **OpenWeather One Call 4.0** — 1,000 free calls/day shared across the included One Call APIs. Payment details may be requested because excess calls are billable; set the daily cap to 1,000 and verify billing controls before enabling. OpenWeather's standard API subscriptions support commercial use under ODbL with mandatory attribution, including its Free and One Call plans. Sources: https://openweathermap.org/api, https://openweathermap.org/faq
+3. **OpenWeather basic free APIs** — current pricing page separately advertises 1,000,000 calls/month and 60 calls/minute for selected Current Weather, 5-day/3-hour Forecast, Air Pollution, Weather Maps and Geocoding endpoints. This is a distinct product allowance from One Call; do not assume quotas combine. Source: https://openweathermap.org/price
+4. **adsb.lol aircraft** — 500 requests/day/IP without a key; anonymous key remains 500/day for 30 days; free adhoc key is 1,000/day after request and email verification; eligible feeder key is 7,200/day and 2 GB/day. Feeder tier is personal/non-commercial; commercial use requires sponsorship. ODbL 1.0 applies. Sources: https://www.adsb.lol/docs/open-data/api, https://www.adsb.lol/sponsor, https://www.adsb.lol/request
+5. **Copernicus Data Space** — general-user Sentinel Hub quotas currently list 10,000 requests/month and 10,000 processing units/month, plus 300 requests/minute and 300 processing units/minute. Direct COG access lists 50,000 requests/month. Account and service-specific rules apply; quota categories are not interchangeable. Source: https://documentation.dataspace.copernicus.eu/Quotas.html
+6. **Open-Meteo** — free endpoint limit is under 10,000 calls/day, 5,000/hour and 600/minute, strictly non-commercial with CC-BY 4.0 attribution. Source: https://open-meteo.com/en/terms
+7. **US National Weather Service API** — free open data for any purpose, but intended for US forecasts/alerts and has reasonable unpublished rate limits. Not a substitute for BMKG in Indonesia. Source: https://www.weather.gov/documentation/services-web-api
+
+### Implementation policy to maximize free quota safely
+
+- Cache by normalized coordinates, zoom/tile, query and time bucket; share cached responses across users when provider terms permit.
+- Use stale-while-revalidate for weather, satellite catalogues, news metadata and event feeds. Keep timestamps visible.
+- Deduplicate concurrent requests (single-flight), debounce map movement, fetch only visible map tiles, and avoid polling while the app is backgrounded.
+- Use provider-specific token buckets and hard monthly/daily caps. Respect HTTP 429 and Retry-After; do not rotate IPs/accounts or keys to evade limits.
+- Use one provider as primary and another as fallback only where both licenses permit the intended use. A fallback must not hide stale/offline state.
+- For aircraft, poll only the viewport/region currently being viewed, not the whole world continuously for every user. adsb.lol coverage depends on volunteer receiver locations and cannot guarantee global completeness.
+- Never share one personal key among unrelated users if provider terms disallow it. For public ERIS, request a project-level key/license or written permission.
+- Do not enable paid overage automatically. Where a provider requires a payment method, set a hard cap or do not activate the endpoint until billing safeguards are confirmed.
+
+### Correction / clarification
+
+OpenWeather's current official pages distinguish its basic free API allowance (selected APIs, up to 1,000,000 calls/month) from One Call's 1,000 free calls/day shared allowance. The exact endpoint and plan must be selected and capped; these figures must not be added together as a single pool.
