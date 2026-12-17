@@ -6,6 +6,7 @@ on:
     branches:
       - eris/android-apk
       - eris/icon-only
+      - eris/world-observatory
 
 permissions:
   contents: read
