@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🌐 ERIS — SEE THE WORLD
+# 🌐 ERIS — BEYOND THE WORLD
 
-**ERIS — SEE THE WORLD** · [Quick Start](#-quick-start) · [Data sources](DATA_SOURCES.md) · [Security](SECURITY.md) · [Original project](https://github.com/bilawalsidhu/gods-eye-view)
+**ERIS — BEYOND THE WORLD** · [Quick Start](#-quick-start) · [Data sources](DATA_SOURCES.md) · [Security](SECURITY.md) · [Original project](https://github.com/bilawalsidhu/gods-eye-view)
 
 [![CI](https://github.com/bilawalsidhu/gods-eye-view/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/bilawalsidhu/gods-eye-view/actions/workflows/ci.yml) [![Reached #1 on GitHub Trending](https://img.shields.io/badge/%231_GitHub_Trending-thank_you!-F0A63C?style=flat-square&logo=github)](https://www.star-history.com/?type=date&repos=bilawalsidhu%2Fgods-eye-view) [![GitHub stars](https://img.shields.io/github/stars/bilawalsidhu/gods-eye-view?style=flat-square&color=4fe3ff)](https://github.com/bilawalsidhu/gods-eye-view/stargazers) [![MIT License](https://img.shields.io/badge/license-MIT-4fe3ff?style=flat-square)](LICENSE)
 
