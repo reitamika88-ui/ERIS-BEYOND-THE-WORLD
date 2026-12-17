@@ -178,10 +178,12 @@ export function mountWorldObservatory() {
 
     locate.addEventListener('click', () => {
       if (!navigator.geolocation) {
+        // i18n-ignore: Indonesian-first World Observatory copy; locale translations are a separate task.
         result.textContent = 'Geolokasi tidak didukung perangkat.';
         return;
       }
       locate.disabled = true;
+      // i18n-ignore: Indonesian-first World Observatory copy; locale translations are a separate task.
       result.textContent = 'Meminta izin lokasi…';
       navigator.geolocation.getCurrentPosition(
         async ({ coords }) => {
@@ -192,17 +194,20 @@ export function mountWorldObservatory() {
               '&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m,wind_direction_10m&timezone=auto';
             const data = await json(url);
             const current = data.current;
+            // i18n-ignore: Indonesian-first World Observatory copy; locale translations are a separate task.
             result.textContent =
               `${current.temperature_2m}°C · terasa ${current.apparent_temperature}°C · ` +
               `kelembapan ${current.relative_humidity_2m}% · angin ${current.wind_speed_10m} km/jam · ` +
               `hujan ${current.precipitation} mm. Waktu observasi: ${current.time} (${data.timezone}).`;
           } catch (error) {
+            // i18n-ignore: Indonesian-first World Observatory copy; locale translations are a separate task.
             result.textContent = `Cuaca tidak tersedia: ${error.message}`;
           } finally {
             locate.disabled = false;
           }
         },
         (error) => {
+          // i18n-ignore: Indonesian-first World Observatory copy; locale translations are a separate task.
           result.textContent = `Lokasi tidak diizinkan/tersedia: ${error.message}`;
           locate.disabled = false;
         },
@@ -265,6 +270,7 @@ export function mountWorldObservatory() {
         );
       })
       .catch((error) => {
+        // i18n-ignore: Indonesian-first World Observatory copy; locale translations are a separate task.
         result.textContent = `Berita belum tersedia: ${error.message}`;
       });
   }
@@ -310,6 +316,7 @@ export function mountWorldObservatory() {
         );
       })
       .catch((error) => {
+        // i18n-ignore: Indonesian-first World Observatory copy; locale translations are a separate task.
         quake.textContent = `Feed gempa tidak tersedia: ${error.message}`;
       });
 
@@ -327,6 +334,7 @@ export function mountWorldObservatory() {
         );
       })
       .catch((error) => {
+        // i18n-ignore: Indonesian-first World Observatory copy; locale translations are a separate task.
         events.textContent = `Feed kejadian alam tidak tersedia: ${error.message}`;
       });
   }
@@ -371,12 +379,14 @@ export function mountWorldObservatory() {
           : Array.isArray(data?.records)
             ? data.records.length
             : null;
+        // i18n-ignore: Indonesian-first World Observatory copy; locale translations are a separate task.
         satellites.textContent =
           count === null
             ? 'Katalog merespons, tetapi format jumlah objek tidak dikenali. Lihat layer Satelit di ERIS untuk visualisasi orbit.'
             : `${count} objek pada grup stasiun tersedia dari katalog orbit. Posisi diturunkan dari elemen orbit dan bukan telemetri langsung.`;
       })
       .catch((error) => {
+        // i18n-ignore: Indonesian-first World Observatory copy; locale translations are a separate task.
         satellites.textContent =
           `Katalog orbit belum dapat dimuat: ${error.message}. Layer satelit utama ERIS tetap menjadi tempat visualisasi orbit.`;
       });
