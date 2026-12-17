@@ -3,6 +3,8 @@ import { startPageLocale } from './i18n/page.js';
 import { describeError } from './app/errors.js';
 import { t } from './i18n/index.js';
 import { PHOTON_SETTING as photonSetting } from './search/photonSetting.js';
+import { mountWorldObservatory } from './worldObservatory.js';
+import './worldObservatory.css';
 
 // The page's language loads before any view renders: its catalog, then the
 // application that renders in it.
@@ -19,7 +21,10 @@ const application = startPageLocale(document).then(() =>
 );
 
 application
-  .then((app) => app.start())
+  .then((app) => {
+    app.start();
+    mountWorldObservatory();
+  })
   .catch((error) => {
     console.error("God's Eye View initialization failed:", error);
     const loaderStatus = document.querySelector(
