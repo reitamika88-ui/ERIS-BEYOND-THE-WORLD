@@ -1,4 +1,4 @@
-name: ERIS Android APK
+name: ERIS Android APK # launcher icon rebuild
 
 on:
   workflow_dispatch:
