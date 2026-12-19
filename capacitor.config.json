@@ -1,0 +1,9 @@
+{
+  "appId": "com.rei.eris.beyondtheworld",
+  "appName": "ERIS",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
